@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib
 import importlib.util
 from pathlib import Path
+from typing import Any
 
 from ukrainian_stopwords import (
     get_phrases,
@@ -47,7 +48,7 @@ def main() -> None:
     if importlib.util.find_spec("pandas") is None:
         return
 
-    pd = importlib.import_module("pandas")
+    pd: Any = importlib.import_module("pandas")
     stop_words_ua = get_stopwords("extended")
     df = pd.DataFrame({"text": [sample]})
     df["tokens_clean"] = df["text"].apply(

@@ -47,7 +47,12 @@ class _DatasetPayload(TypedDict):
 
 @lru_cache(maxsize=1)
 def _load_dataset() -> _DatasetPayload:
-    raw = files("ukrainian_stopwords").joinpath("data", "stopwords_ua.json").read_text("utf-8")
+    raw = (
+        files("ukrainian_stopwords")
+        .joinpath("data")
+        .joinpath("stopwords_ua.json")
+        .read_text(encoding="utf-8")
+    )
     return json.loads(raw)
 
 
@@ -120,19 +125,24 @@ def get_stopwords(
     available = dataset["categories"]
 
     selected: set[str]
+    selected_categories: set[str] = set()
     if categories is not None:
         selected = set()
         for name in categories:
             if name not in available:
                 known = ", ".join(available.keys())
                 raise ValueError(f"Unknown category {name!r}; expected one of: {known}")
+            selected_categories.add(name)
             selected.update(available[name])
+    elif tier == "core":
+        selected = set(dataset["tiers"]["core"])
+    elif tier == "extended":
+        selected = set(dataset["tiers"]["extended"])
     else:
-        if tier not in ("core", "extended"):
-            raise ValueError(f"Unsupported tier {tier!r}; expected 'core' or 'extended'.")
-        selected = set(dataset["tiers"][tier])
+        invalid_tier: object = tier
+        raise ValueError(f"Unsupported tier {invalid_tier!r}; expected 'core' or 'extended'.")
 
-    if include_phrases and (categories is None or "phrases_multiword" not in set(categories)):
+    if include_phrases and "phrases_multiword" not in selected_categories:
         selected.update(dataset["tiers"]["phrases"])
 
     if keep_negations:

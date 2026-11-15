@@ -7,6 +7,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from typing import Any, cast
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -114,11 +115,11 @@ class StopwordsDatasetTest(unittest.TestCase):
 
     def test_invalid_arguments_raise_value_error(self) -> None:
         with self.assertRaises(ValueError):
-            get_stopwords("invalid")  # type: ignore[arg-type]
+            get_stopwords(cast(Any, "invalid"))
         with self.assertRaises(ValueError):
             get_stopwords(categories=["nonexistent"])
         with self.assertRaises(ValueError):
-            get_stopwords(apostrophe="invalid")  # type: ignore[arg-type]
+            get_stopwords(apostrophe=cast(Any, "invalid"))
 
     def test_generated_files_and_legacy_parity(self) -> None:
         json_data = json.loads((REPO_ROOT / "data" / "stopwords_ua.json").read_text("utf-8"))
