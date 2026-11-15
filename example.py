@@ -1,23 +1,60 @@
-import pandas as pd
+"""Usage examples for ukrainian-stopwords (package API, raw text file, and pandas)."""
 
-stopwords_ua = pd.read_csv("stopwords_ua.txt", header=None, names=['stopwords'])
-stop_words_ua = list(stopwords_ua.stopwords)
+from __future__ import annotations
 
-def clean_text(text):
-    text = "".join([word for word in text if word not in string.punctuation])
-    tokens = re.split('\W+', text)
-    text = [word for word in tokens if word not in stop_words_ua]
-    return text
+import importlib
+import importlib.util
+from pathlib import Path
+
+from ukrainian_stopwords import (
+    get_phrases,
+    get_stopwords,
+    remove_stopwords,
+    tokenize_ukrainian,
+)
 
 
-# articles_text_list is your list with text
+def main() -> None:
+    """Demonstrate tokenization, stopword filtering, sentiment mode, and raw file loading."""
+    sample = (
+        "Це не поганий результат, але з-під землі дістали дев’ять старих монет — "
+        "рух транспорту на вокзалі був відкритий ще вчора."
+    )
 
-# create your dataframe with a text column like this one from your list
-data = pd.DataFrame(articles_text_list, columns=['article_title', 'txt', 'article_source_url', 'url_of_article', 'article_keywords', 'article_publish_date'])
-data.sort_values(by='url_of_article') 
+    tokens = tokenize_ukrainian(sample)
+    print("Tokens:", tokens)
 
-# data["txt"] is your text column
+    # 1. Standard filtering (extended tier, handles ', ’, and ʼ automatically)
+    cleaned_extended = remove_stopwords(tokens, tier="extended")
+    print("Extended (topic modeling):", cleaned_extended)
 
-# remove stopwords
-# try it after preprocessing text
-data['body_text_nostop'] = data["txt"].apply(lambda x: clean_text(x.lower()))
+    # 2. Sentiment-safe filtering (core tier + keep_negations=True preserves 'не')
+    cleaned_sentiment = remove_stopwords(tokens, tier="core", keep_negations=True)
+    print("Core + keep_negations (sentiment):", cleaned_sentiment)
+
+    # 3. Loading raw text file directly (O(1) set lookup)
+    raw_path = Path(__file__).resolve().parent / "stopwords_ua.txt"
+    raw_stopwords = frozenset(raw_path.read_text(encoding="utf-8").splitlines())
+    cleaned_raw = [tok for tok in tokens if tok.lower() not in raw_stopwords]
+    print("Raw stopwords_ua.txt count:", len(raw_stopwords))
+    print("Filtered via raw file:", cleaned_raw)
+
+    # 4. Multi-word stop phrases
+    phrases = get_phrases()
+    print("Sample multi-word phrases loaded:", len(phrases))
+
+    # 5. Optional pandas DataFrame integration
+    if importlib.util.find_spec("pandas") is None:
+        return
+
+    pd = importlib.import_module("pandas")
+    stop_words_ua = get_stopwords("extended")
+    df = pd.DataFrame({"text": [sample]})
+    df["tokens_clean"] = df["text"].apply(
+        lambda text: remove_stopwords(tokenize_ukrainian(text), stopwords=stop_words_ua)
+    )
+    print("Pandas output:\n", df[["tokens_clean"]])
+
+
+if __name__ == "__main__":
+    main()
