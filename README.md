@@ -161,4 +161,7 @@ Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://s
 
 ## License
 
-Released under the [MIT License](LICENSE.txt).
+This repository is licensed separately for code and dictionary data:
+
+- **Code** (`src/ukrainian_stopwords/*.py`, `scripts/`, `tests/`, `example.py`): Released under the [MIT License](LICENSE-CODE.txt).
+- **Data** (`data/`, `stopwords_ua*.txt`, `src/ukrainian_stopwords/data/`): Released under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](LICENSE-DATA.txt).

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,8 +8,8 @@ version = "2.0.1"
 description = "Eliminate noisy tokens, broken apostrophes, and stripped negations from Ukrainian NLP pipelines with a curated, categorized stopwords dictionary."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-license-files = ["LICENSE.txt"]
+license = "MIT AND CC-BY-SA-4.0"
+license-files = ["LICENSE-CODE.txt", "LICENSE-DATA.txt"]
 authors = [
   { name = "Serhii Kupriienko" },
 ]
