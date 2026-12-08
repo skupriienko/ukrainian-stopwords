@@ -1,12 +1,12 @@
-# Ukrainian-Stopwords
+# ukrainian-stopwords
 
-[![CI](https://github.com/skupriienko/Ukrainian-Stopwords/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/Ukrainian-Stopwords/actions/workflows/ci.yml)
+[![CI](https://github.com/skupriienko/ukrainian-stopwords/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/ukrainian-stopwords/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e293b.svg?style=flat-square)](LICENSE.txt)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1e293b.svg?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 
 ![stopwords.png](stopwords.png)
 
-A curated, linguistically categorized Ukrainian stopwords dictionary and zero-dependency Python package for NLP, text cleaning, search, and analytics.
+Generic stopword lists silently strip sentiment negations (`не`, `ні`), miss apostrophe variants (`'`, `’`, `ʼ`), and mix content nouns into grammatical filters. `ukrainian-stopwords` is a curated, linguistically categorized Ukrainian stopwords dictionary and zero-dependency Python package built for NLP, text cleaning, search, and analytics.
 
 ## Key Features (v2.0)
 
@@ -41,14 +41,14 @@ A curated, linguistically categorized Ukrainian stopwords dictionary and zero-de
 ### Install the Python Package
 
 ```bash
-pip install "git+https://github.com/skupriienko/Ukrainian-Stopwords.git"
+pip install "git+https://github.com/skupriienko/ukrainian-stopwords.git"
 ```
 
 Or clone locally in editable mode:
 
 ```bash
-git clone https://github.com/skupriienko/Ukrainian-Stopwords.git
-cd Ukrainian-Stopwords
+git clone https://github.com/skupriienko/ukrainian-stopwords.git
+cd ukrainian-stopwords
 pip install -e .
 ```
 
@@ -78,7 +78,7 @@ import pandas as pd
 
 stopwords_ua = frozenset(Path("stopwords_ua.txt").read_text(encoding="utf-8").splitlines())
 # Or fetch directly:
-# https://raw.githubusercontent.com/skupriienko/Ukrainian-Stopwords/master/data/stopwords_core.txt
+# https://raw.githubusercontent.com/skupriienko/ukrainian-stopwords/master/data/stopwords_core.txt
 ```
 
 ### `scikit-learn` (`TfidfVectorizer` / `CountVectorizer`)
@@ -142,6 +142,21 @@ ruff check .
 pyright
 pytest -v
 ```
+
+## Technical Architecture & Specialist Reference
+
+- **Source of Truth (`data/categories/*.txt`)**: Disjoint, sorted, NFC-normalized UTF-8 word lists using ASCII apostrophes (`'`).
+- **Deterministic Build (`scripts/build_datasets.py`)**: Compiles category files into `data/stopwords_core.txt`, `data/stopwords_extended.txt`, `data/phrases_ua.txt`, `data/stopwords_ua.json`, and `src/ukrainian_stopwords/data/stopwords_ua.json`.
+- **Runtime (`src/ukrainian_stopwords/_core.py`)**: Zero-dependency Python 3.10+ module using `importlib.resources` to load packaged JSON, expand apostrophe variants (`'`, `’`, `ʼ`), and tokenize Ukrainian text while preserving internal apostrophes and hyphens.
+
+## When NOT to Use
+
+- Do not use `extended` tier blindly in sentiment analysis or NLI pipelines without `keep_negations=True`, as negations (`не`, `ні`, `немає`) flip clause polarity.
+- Do not use static stopword lists as a substitute for full morphological lemmatization when inflected domain terms must be normalized.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
 
 ## License
 
