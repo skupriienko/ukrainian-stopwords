@@ -1,6 +1,7 @@
 # ukrainian-stopwords
 
 [![CI](https://github.com/skupriienko/ukrainian-stopwords/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/ukrainian-stopwords/actions/workflows/ci.yml)
+[![Version: 2.0.1](https://img.shields.io/badge/Version-2.0.1-1e293b.svg?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e293b.svg?style=flat-square)](LICENSE.txt)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1e293b.svg?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 
