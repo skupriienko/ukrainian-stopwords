@@ -51,6 +51,7 @@ repos:
         exclude: ^(conda\.recipe|conda-recipe)/meta\.yaml$
       - id: fix-byte-order-marker
       - id: end-of-file-fixer
+        exclude: ^stopwords_ua(_list|_set)?\.txt$
       - id: mixed-line-ending
         args: ["--fix=lf"]
       - id: trailing-whitespace

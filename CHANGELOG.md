@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.2] - 2026-12-22
+
+- Package 4 unreleased post-v2.0.1 commit(s) (chore(ci): standardize pre-commit v4 gates and 2027 hygiene; chore(ci): configure Dependabot weekly updates; chore: sync remote history preserving v2.0.1 upgrades; Split licensing: MIT for code and CC BY-SA 4.0 for dictionary data) and synchronize pyproject.toml and __version__ to 2.0.2.
+
 ## [2.0.1] - 2026-12-08
 
 ### Changed
